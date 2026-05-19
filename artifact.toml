@@ -1,0 +1,22 @@
+# Artifact routing — proxy maps path prefixes to artifact preview servers.
+
+[[artifact]]
+id = "artifacts/listener-app"
+kind = "web"
+title = "WilliamsPhamily"
+dir = "artifacts/listener-app"
+preview = "/"
+
+[[artifact]]
+id = "3B4_FFSkEVBkAeYMFRJ2e"
+kind = "api"
+title = "API Server"
+dir = "artifacts/api-server"
+preview = "/api"
+
+[[artifact]]
+id = "XegfDyZt7HqfW2Bb8Ghoy"
+kind = "design"
+title = "Canvas"
+dir = "artifacts/mockup-sandbox"
+preview = "/__mockup"

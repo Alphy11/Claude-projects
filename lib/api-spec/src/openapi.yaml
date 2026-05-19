@@ -1,0 +1,209 @@
+openapi: 3.0.3
+info:
+  title: WilliamsPhamily API
+  version: 0.1.0
+  description: |
+    REST + WebSocket API for the WilliamsPhamily real-time multilingual
+    conversation assistant. WebSocket endpoints (`/transcribe`, `/record-raw`)
+    are documented here for reference but the message schemas live in the
+    engineering spec, not in OpenAPI.
+servers:
+  - url: /api
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      summary: Liveness check
+      responses:
+        "200":
+          description: Server is alive
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthCheckResponse"
+
+  /tts/voices:
+    get:
+      operationId: listTtsVoices
+      summary: List available TTS voices from Soniox
+      responses:
+        "200":
+          description: Voice list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TtsVoice"
+
+  /tts/voice-defaults:
+    get:
+      operationId: getTtsVoiceDefaults
+      summary: Hardcoded default voice IDs per language
+      responses:
+        "200":
+          description: Defaults map
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TtsVoiceDefaults"
+
+  /tts/generate:
+    post:
+      operationId: generateTts
+      summary: Synthesize speech audio for a string of text
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TtsGenerateRequest"
+      responses:
+        "200":
+          description: Raw audio bytes
+          content:
+            audio/mpeg:
+              schema:
+                type: string
+                format: binary
+            audio/wav:
+              schema:
+                type: string
+                format: binary
+            audio/opus:
+              schema:
+                type: string
+                format: binary
+
+  /translate:
+    post:
+      operationId: translateText
+      summary: Translate a string via MyMemory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TranslateRequest"
+      responses:
+        "200":
+          description: Translation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TranslateResponse"
+
+  /ptt:
+    post:
+      operationId: pushToTalk
+      summary: Deprecated PTT endpoint (returns 410 Gone)
+      responses:
+        "410":
+          description: Endpoint removed; use client-side flow
+
+  /session-token:
+    post:
+      operationId: createSessionToken
+      summary: Create a temporary Soniox API key for browser-side STT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSessionTokenBody"
+      responses:
+        "200":
+          description: Temporary key
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateSessionTokenResponse"
+
+components:
+  schemas:
+    HealthCheckResponse:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          example: ok
+
+    TtsVoice:
+      type: object
+      required: [id, name, language]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        language:
+          type: string
+        gender:
+          type: string
+          nullable: true
+
+    TtsVoiceDefaults:
+      type: object
+      required: [en, vi, ko]
+      properties:
+        en:
+          type: string
+        vi:
+          type: string
+        ko:
+          type: string
+
+    TtsGenerateRequest:
+      type: object
+      required: [text, lang]
+      properties:
+        text:
+          type: string
+        lang:
+          type: string
+        voice:
+          type: string
+        speed:
+          type: number
+        format:
+          type: string
+          enum: [mp3, wav, opus]
+          default: mp3
+
+    TranslateRequest:
+      type: object
+      required: [text, from, to]
+      properties:
+        text:
+          type: string
+        from:
+          type: string
+        to:
+          type: string
+
+    TranslateResponse:
+      type: object
+      required: [translation]
+      properties:
+        translation:
+          type: string
+
+    CreateSessionTokenBody:
+      type: object
+      properties:
+        duration_seconds:
+          type: number
+          minimum: 1
+          maximum: 3600
+
+    CreateSessionTokenResponse:
+      type: object
+      required: [api_key, expires_at]
+      properties:
+        api_key:
+          type: string
+        expires_at:
+          type: string
+          format: date-time

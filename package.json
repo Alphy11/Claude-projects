@@ -1,0 +1,18 @@
+{
+  "name": "williamsphamily",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WilliamsPhamily — real-time multilingual conversation assistant",
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev:app": "pnpm --filter listener-app dev",
+    "dev:api": "pnpm --filter api-server dev",
+    "dev:mockup": "pnpm --filter mockup-sandbox dev",
+    "typecheck": "pnpm -r typecheck",
+    "codegen": "pnpm --filter api-spec codegen"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

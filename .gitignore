@@ -1,0 +1,30 @@
+node_modules/
+dist/
+build/
+.turbo/
+.cache/
+*.tsbuildinfo
+
+# Build outputs
+artifacts/*/dist
+lib/*/dist
+
+# Recordings (server-side audio)
+artifacts/api-server/src/recordings/
+artifacts/api-server/recordings/
+artifacts/api-server/fixtures/
+
+# Env files
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editor
+.vscode/
+.idea/
+.DS_Store

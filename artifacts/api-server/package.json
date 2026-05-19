@@ -1,0 +1,30 @@
+{
+  "name": "api-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google-cloud/storage": "^7.12.0",
+    "@soniox/node": "^1.0.0",
+    "@wp/api-zod": "workspace:*",
+    "@wp/db": "workspace:*",
+    "express": "^4.19.2",
+    "pino": "^9.3.0",
+    "pino-http": "^10.2.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.14.0",
+    "@types/ws": "^8.5.12",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@wp/api-spec",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenAPI 3.x specification for the WilliamsPhamily API",
+  "main": "src/openapi.yaml",
+  "files": ["src/openapi.yaml"],
+  "scripts": {
+    "codegen": "echo 'Codegen runs from api-zod and api-client-react packages'"
+  }
+}
